@@ -6,22 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		895925ACE5F18A6C2EB51ECF /* Pods_SwiftUITrain.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EDCC18BF75EE7E2D84A2D82A /* Pods_SwiftUITrain.framework */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXFileReference section */
-		298AD81B2EB961C5002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = SwiftUITrain.app; path = /Users/mi27449/Documents/Training/SwiftUITrain/build/Debug/SwiftUITrain.app; sourceTree = "<absolute>"; };
-		8D09B0F3EF5A0911E9B91387 /* Pods-SwiftUITrain.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SwiftUITrain.debug.xcconfig"; path = "Target Support Files/Pods-SwiftUITrain/Pods-SwiftUITrain.debug.xcconfig"; sourceTree = "<group>"; };
-		ADC0F4C8DF51B06C4EE23468 /* Pods-SwiftUITrain.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-SwiftUITrain.release.xcconfig"; path = "Target Support Files/Pods-SwiftUITrain/Pods-SwiftUITrain.release.xcconfig"; sourceTree = "<group>"; };
-		EDCC18BF75EE7E2D84A2D82A /* Pods_SwiftUITrain.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_SwiftUITrain.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		298ADA042EBC0E51002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = SwiftUITrain.app; path = /Users/mi27449/Documents/Training/SwiftUITrain/build/Debug/SwiftUITrain.app; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		298AD81D2EB961C5002FB4F9 /* SwiftUITrain */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = SwiftUITrain;
 			sourceTree = "<group>";
 		};
@@ -32,38 +23,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				895925ACE5F18A6C2EB51ECF /* Pods_SwiftUITrain.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		14BDEBF0D4E230B2AD9D2823 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				EDCC18BF75EE7E2D84A2D82A /* Pods_SwiftUITrain.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		298AD8122EB961C5002FB4F9 = {
 			isa = PBXGroup;
 			children = (
 				298AD81D2EB961C5002FB4F9 /* SwiftUITrain */,
-				9284831423F04074625AF276 /* Pods */,
-				14BDEBF0D4E230B2AD9D2823 /* Frameworks */,
 			);
-			sourceTree = "<group>";
-		};
-		9284831423F04074625AF276 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				8D09B0F3EF5A0911E9B91387 /* Pods-SwiftUITrain.debug.xcconfig */,
-				ADC0F4C8DF51B06C4EE23468 /* Pods-SwiftUITrain.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -73,7 +43,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 298AD8272EB961C6002FB4F9 /* Build configuration list for PBXNativeTarget "SwiftUITrain" */;
 			buildPhases = (
-				1F4C018FD520777D34D26076 /* [CP] Check Pods Manifest.lock */,
 				298AD8172EB961C5002FB4F9 /* Sources */,
 				298AD8182EB961C5002FB4F9 /* Frameworks */,
 				298AD8192EB961C5002FB4F9 /* Resources */,
@@ -87,7 +56,7 @@
 			);
 			name = SwiftUITrain;
 			productName = SwiftUITrain;
-			productReference = 298AD81B2EB961C5002FB4F9 /* SwiftUITrain.app */;
+			productReference = 298ADA042EBC0E51002FB4F9 /* SwiftUITrain.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -133,31 +102,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		1F4C018FD520777D34D26076 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-SwiftUITrain-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		298AD8172EB961C5002FB4F9 /* Sources */ = {
@@ -286,7 +230,6 @@
 		};
 		298AD8282EB961C6002FB4F9 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8D09B0F3EF5A0911E9B91387 /* Pods-SwiftUITrain.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -326,7 +269,6 @@
 		};
 		298AD8292EB961C6002FB4F9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = ADC0F4C8DF51B06C4EE23468 /* Pods-SwiftUITrain.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
