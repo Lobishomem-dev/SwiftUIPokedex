@@ -11,7 +11,7 @@ struct DetailView: View {
     @StateObject private var viewModel = DetailViewModel()
     @State var id: Int
     @State var pokemon: Pokemon?
-    @State var imagePath: String?
+    @State private var isShiny = false
     
     init(id: Int) {
         self.id = id
@@ -19,18 +19,16 @@ struct DetailView: View {
     
     var body: some View {
         VStack(alignment: .center) {
-            Text(pokemon?.name.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()
+            Text(pokemon?.name.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold().padding(0.0)
             HStack {
-                AsyncImage(url: URL(string: imagePath ?? "")) { image in
+                AsyncImage(url: URL(string: imagePath() ?? "")) { image in
                     image.image?.resizable()
                 }
                 .frame(width: 200.0, height: 200.0)
-                .clipShape(Circle())
-                .overlay(Circle().strokeBorder(style: StrokeStyle(lineWidth: 2)))
+                .clipShape(RoundedRectangle(cornerRadius: 15))
+                .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(style: StrokeStyle(lineWidth: 2)))
                 VStack {
-                    Button("Play") {
-                        viewModel.playDefaultCrie(cry: pokemon?.cries?.legacy ?? "")
-                    }
+                    Toggle("Shiny", isOn: $isShiny).fontDesign(.serif).font(.system(size: 13))
                     Spacer()
                 }
             }
@@ -39,19 +37,33 @@ struct DetailView: View {
             Spacer()
                 .frame(height: 50.0)
             Text(pokemon?.description ?? "")
-                .background(Color.gray.opacity(0.1))
-                .padding(.horizontal, 20)
+                .padding([.all], 20)
+                .clipShape(RoundedRectangle(cornerRadius: 15))
+                .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(style: StrokeStyle(lineWidth: 2)))
+                .background(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
                 
             Spacer()
             
-        }.task {
+        }
+        .containerRelativeFrame(.horizontal) { length, axis in
+                            length 
+                        }
+        .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+        .task {
             await get()
         }
     }
     
     func get() async {
         self.pokemon = await viewModel.retrievePokemon(id: id)
-        self.imagePath = pokemon?.sprites?.other?.officialArtwork?.front_default
+
+    }
+    func imagePath() -> String? {
+        if isShiny {
+            return pokemon?.sprites?.other?.officialArtwork?.front_shiny
+        } else {
+            return pokemon?.sprites?.other?.officialArtwork?.front_default
+        }
     }
 }
 

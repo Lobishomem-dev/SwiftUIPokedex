@@ -6,17 +6,39 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXFileReference section */
-		298ADA042EBC0E51002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = SwiftUITrain.app; path = /Users/mi27449/Documents/Training/SwiftUITrain/build/Debug/SwiftUITrain.app; sourceTree = "<absolute>"; };
-/* End PBXFileReference section */
+/* Begin PBXBuildFile section */
+		298ADA3B2EBC15DB002FB4F9 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA272EBC15DB002FB4F9 /* Config.swift */; };
+		298ADA3C2EBC15DB002FB4F9 /* Networker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA282EBC15DB002FB4F9 /* Networker.swift */; };
+		298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */; };
+		298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */; };
+		298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */; };
+		298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2E2EBC15DB002FB4F9 /* ListView.swift */; };
+		298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2F2EBC15DB002FB4F9 /* ListViewEntity.swift */; };
+		298ADA422EBC15DB002FB4F9 /* ListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA302EBC15DB002FB4F9 /* ListViewModel.swift */; };
+		298ADA432EBC15DB002FB4F9 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA322EBC15DB002FB4F9 /* MainView.swift */; };
+		298ADA442EBC15DB002FB4F9 /* MainViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA332EBC15DB002FB4F9 /* MainViewModel.swift */; };
+		298ADA452EBC15DB002FB4F9 /* SwiftUITrainApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA342EBC15DB002FB4F9 /* SwiftUITrainApp.swift */; };
+		298ADA462EBC15DB002FB4F9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA362EBC15DB002FB4F9 /* Assets.xcassets */; };
+		298ADA472EBC15DB002FB4F9 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA372EBC15DB002FB4F9 /* config.json */; };
+/* End PBXBuildFile section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		298AD81D2EB961C5002FB4F9 /* SwiftUITrain */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SwiftUITrain;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+/* Begin PBXFileReference section */
+		298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftUITrain.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		298ADA272EBC15DB002FB4F9 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		298ADA282EBC15DB002FB4F9 /* Networker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networker.swift; sourceTree = "<group>"; };
+		298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewEntity.swift; sourceTree = "<group>"; };
+		298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewModel.swift; sourceTree = "<group>"; };
+		298ADA2E2EBC15DB002FB4F9 /* ListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListView.swift; sourceTree = "<group>"; };
+		298ADA2F2EBC15DB002FB4F9 /* ListViewEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewEntity.swift; sourceTree = "<group>"; };
+		298ADA302EBC15DB002FB4F9 /* ListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewModel.swift; sourceTree = "<group>"; };
+		298ADA322EBC15DB002FB4F9 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		298ADA332EBC15DB002FB4F9 /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
+		298ADA342EBC15DB002FB4F9 /* SwiftUITrainApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUITrainApp.swift; sourceTree = "<group>"; };
+		298ADA362EBC15DB002FB4F9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		298ADA372EBC15DB002FB4F9 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
+		298ADA382EBC15DB002FB4F9 /* SwiftUITrain.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwiftUITrain.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		298AD8182EB961C5002FB4F9 /* Frameworks */ = {
@@ -32,8 +54,70 @@
 		298AD8122EB961C5002FB4F9 = {
 			isa = PBXGroup;
 			children = (
-				298AD81D2EB961C5002FB4F9 /* SwiftUITrain */,
+				298ADA3A2EBC15DB002FB4F9 /* SwiftUITrain */,
+				298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */,
 			);
+			sourceTree = "<group>";
+		};
+		298ADA292EBC15DB002FB4F9 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA272EBC15DB002FB4F9 /* Config.swift */,
+				298ADA282EBC15DB002FB4F9 /* Networker.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		298ADA2D2EBC15DB002FB4F9 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */,
+				298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */,
+				298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		298ADA312EBC15DB002FB4F9 /* List */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA2E2EBC15DB002FB4F9 /* ListView.swift */,
+				298ADA2F2EBC15DB002FB4F9 /* ListViewEntity.swift */,
+				298ADA302EBC15DB002FB4F9 /* ListViewModel.swift */,
+			);
+			path = List;
+			sourceTree = "<group>";
+		};
+		298ADA352EBC15DB002FB4F9 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA322EBC15DB002FB4F9 /* MainView.swift */,
+				298ADA332EBC15DB002FB4F9 /* MainViewModel.swift */,
+				298ADA342EBC15DB002FB4F9 /* SwiftUITrainApp.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		298ADA392EBC15DB002FB4F9 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA362EBC15DB002FB4F9 /* Assets.xcassets */,
+				298ADA372EBC15DB002FB4F9 /* config.json */,
+				298ADA382EBC15DB002FB4F9 /* SwiftUITrain.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		298ADA3A2EBC15DB002FB4F9 /* SwiftUITrain */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA292EBC15DB002FB4F9 /* Core */,
+				298ADA2D2EBC15DB002FB4F9 /* Detail */,
+				298ADA312EBC15DB002FB4F9 /* List */,
+				298ADA352EBC15DB002FB4F9 /* Main */,
+				298ADA392EBC15DB002FB4F9 /* Resources */,
+			);
+			path = SwiftUITrain;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -51,12 +135,9 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				298AD81D2EB961C5002FB4F9 /* SwiftUITrain */,
-			);
 			name = SwiftUITrain;
 			productName = SwiftUITrain;
-			productReference = 298ADA042EBC0E51002FB4F9 /* SwiftUITrain.app */;
+			productReference = 298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -98,6 +179,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				298ADA462EBC15DB002FB4F9 /* Assets.xcassets in Resources */,
+				298ADA472EBC15DB002FB4F9 /* config.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -108,6 +191,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				298ADA3B2EBC15DB002FB4F9 /* Config.swift in Sources */,
+				298ADA3C2EBC15DB002FB4F9 /* Networker.swift in Sources */,
+				298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */,
+				298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */,
+				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
+				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,
+				298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */,
+				298ADA422EBC15DB002FB4F9 /* ListViewModel.swift in Sources */,
+				298ADA432EBC15DB002FB4F9 /* MainView.swift in Sources */,
+				298ADA442EBC15DB002FB4F9 /* MainViewModel.swift in Sources */,
+				298ADA452EBC15DB002FB4F9 /* SwiftUITrainApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,7 +343,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.5;
@@ -288,7 +382,7 @@
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.5;
