@@ -6,3 +6,25 @@
 //
 
 import Foundation
+import SwiftUI
+
+
+enum Destination: Hashable {
+    case home
+    case list
+    case detail(id: Int)
+}
+
+class MainViewModel: ObservableObject {
+    var path = NavigationPath()
+ 
+    func goToList() {
+        path.append(Destination.list)
+    }
+    
+    func popToRoot() {
+        path.removeLast(path.count)
+    }
+    
+}
+

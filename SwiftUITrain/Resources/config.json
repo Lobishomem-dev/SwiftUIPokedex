@@ -1,0 +1,9 @@
+{
+    "host": "https://pokeapi.co/api/v2/",
+    "logoURL": "https://cdn.freebiesupply.com/images/large/2x/pokemon-logo-transparent.png",
+    "endpoints": {
+        "list": "pokedex/1",
+        "detail": "pokemon/$",
+        "aditionalData": "pokemon-species/$"
+    }
+}
