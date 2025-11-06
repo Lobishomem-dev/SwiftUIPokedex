@@ -20,10 +20,14 @@
 		298ADA452EBC15DB002FB4F9 /* SwiftUITrainApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA342EBC15DB002FB4F9 /* SwiftUITrainApp.swift */; };
 		298ADA462EBC15DB002FB4F9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA362EBC15DB002FB4F9 /* Assets.xcassets */; };
 		298ADA472EBC15DB002FB4F9 /* config.json in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA372EBC15DB002FB4F9 /* config.json */; };
+		298ADA492EBC1B1F002FB4F9 /* AnimatedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA482EBC1B1F002FB4F9 /* AnimatedView.swift */; };
+		298ADA4F2EBD2273002FB4F9 /* initial.gif in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA4E2EBD2273002FB4F9 /* initial.gif */; };
+		298ADA632EBD41F3002FB4F9 /* Pokemon Hollow.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA622EBD41F3002FB4F9 /* Pokemon Hollow.ttf */; };
+		298ADA652EBD4227002FB4F9 /* Pokemon Solid.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA642EBD4227002FB4F9 /* Pokemon Solid.ttf */; };
+		298ADA6D2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA6C2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftUITrain.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		298ADA272EBC15DB002FB4F9 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		298ADA282EBC15DB002FB4F9 /* Networker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networker.swift; sourceTree = "<group>"; };
 		298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
@@ -38,6 +42,13 @@
 		298ADA362EBC15DB002FB4F9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		298ADA372EBC15DB002FB4F9 /* config.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = config.json; sourceTree = "<group>"; };
 		298ADA382EBC15DB002FB4F9 /* SwiftUITrain.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwiftUITrain.entitlements; sourceTree = "<group>"; };
+		298ADA482EBC1B1F002FB4F9 /* AnimatedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedView.swift; sourceTree = "<group>"; };
+		298ADA4E2EBD2273002FB4F9 /* initial.gif */ = {isa = PBXFileReference; lastKnownFileType = image.gif; path = initial.gif; sourceTree = "<group>"; };
+		298ADA602EBD4124002FB4F9 /* SwiftUITrain.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SwiftUITrain.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		298ADA612EBD414F002FB4F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		298ADA622EBD41F3002FB4F9 /* Pokemon Hollow.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Hollow.ttf"; sourceTree = "<group>"; };
+		298ADA642EBD4227002FB4F9 /* Pokemon Solid.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Solid.ttf"; sourceTree = "<group>"; };
+		298ADA6C2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PokemonGb-RAeo.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,7 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				298ADA3A2EBC15DB002FB4F9 /* SwiftUITrain */,
-				298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */,
+				298ADA602EBD4124002FB4F9 /* SwiftUITrain.app */,
 			);
 			sourceTree = "<group>";
 		};
@@ -94,6 +105,7 @@
 				298ADA322EBC15DB002FB4F9 /* MainView.swift */,
 				298ADA332EBC15DB002FB4F9 /* MainViewModel.swift */,
 				298ADA342EBC15DB002FB4F9 /* SwiftUITrainApp.swift */,
+				298ADA482EBC1B1F002FB4F9 /* AnimatedView.swift */,
 			);
 			path = Main;
 			sourceTree = "<group>";
@@ -101,9 +113,10 @@
 		298ADA392EBC15DB002FB4F9 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				298ADA362EBC15DB002FB4F9 /* Assets.xcassets */,
-				298ADA372EBC15DB002FB4F9 /* config.json */,
+				298ADA532EBD2494002FB4F9 /* Config */,
+				298ADA522EBD2483002FB4F9 /* Fonts */,
 				298ADA382EBC15DB002FB4F9 /* SwiftUITrain.entitlements */,
+				298ADA542EBD24A8002FB4F9 /* Images */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -111,6 +124,7 @@
 		298ADA3A2EBC15DB002FB4F9 /* SwiftUITrain */ = {
 			isa = PBXGroup;
 			children = (
+				298ADA612EBD414F002FB4F9 /* Info.plist */,
 				298ADA292EBC15DB002FB4F9 /* Core */,
 				298ADA2D2EBC15DB002FB4F9 /* Detail */,
 				298ADA312EBC15DB002FB4F9 /* List */,
@@ -118,6 +132,33 @@
 				298ADA392EBC15DB002FB4F9 /* Resources */,
 			);
 			path = SwiftUITrain;
+			sourceTree = "<group>";
+		};
+		298ADA522EBD2483002FB4F9 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA6C2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf */,
+				298ADA622EBD41F3002FB4F9 /* Pokemon Hollow.ttf */,
+				298ADA642EBD4227002FB4F9 /* Pokemon Solid.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		298ADA532EBD2494002FB4F9 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA372EBC15DB002FB4F9 /* config.json */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		298ADA542EBD24A8002FB4F9 /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				298ADA4E2EBD2273002FB4F9 /* initial.gif */,
+				298ADA362EBC15DB002FB4F9 /* Assets.xcassets */,
+			);
+			path = Images;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -137,7 +178,7 @@
 			);
 			name = SwiftUITrain;
 			productName = SwiftUITrain;
-			productReference = 298ADA252EBC14F6002FB4F9 /* SwiftUITrain.app */;
+			productReference = 298ADA602EBD4124002FB4F9 /* SwiftUITrain.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -179,7 +220,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				298ADA652EBD4227002FB4F9 /* Pokemon Solid.ttf in Resources */,
+				298ADA4F2EBD2273002FB4F9 /* initial.gif in Resources */,
 				298ADA462EBC15DB002FB4F9 /* Assets.xcassets in Resources */,
+				298ADA632EBD41F3002FB4F9 /* Pokemon Hollow.ttf in Resources */,
+				298ADA6D2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf in Resources */,
 				298ADA472EBC15DB002FB4F9 /* config.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -198,6 +243,7 @@
 				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
 				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,
 				298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */,
+				298ADA492EBC1B1F002FB4F9 /* AnimatedView.swift in Sources */,
 				298ADA422EBC15DB002FB4F9 /* ListViewModel.swift in Sources */,
 				298ADA432EBC15DB002FB4F9 /* MainView.swift in Sources */,
 				298ADA442EBC15DB002FB4F9 /* MainViewModel.swift in Sources */,
@@ -332,6 +378,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SwiftUITrain/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -371,6 +418,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SwiftUITrain/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;

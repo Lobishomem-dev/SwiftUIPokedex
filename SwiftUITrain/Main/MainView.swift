@@ -17,10 +17,26 @@ struct MainView: View {
                 AsyncImage(url: logoURL) { image in
                     image.image?.resizable()
                 }.frame(width: 250, height: 200, alignment: .top)
-                
+                StrokeText(text: "POKEDEX NACIONAL", width: 3, color: .blue)
+                    .font(.custom("Pokemon Solid", size: 25))
+                    .shadow(color: Color(red: 0.115, green: 0.282, blue: 0.505),radius: 3)
+                    .foregroundColor(Color(red: 0.97, green: 0.788, blue: 0.017))
+                    .frame(width: 400)
                 Spacer()
+
+                GifView()
+                    .frame(width: 100, height: 130)
+                    
                 NavigationLink(value: Destination.list) {
-                    Text("Entrar")
+                    VStack {
+                        Image("ball_ico")
+                            .resizable()
+                            .frame(width: 50, height: 50)
+                        StrokeText(text: "Entrar", width: 1, color: .blue)
+                            .font(.custom("Pokemon Solid", size: 10))
+                            .shadow(color: Color(red: 0.115, green: 0.282, blue: 0.505),radius: 1)
+                            .foregroundColor(Color(red: 0.97, green: 0.788, blue: 0.017))
+                    }
                 }
                 .navigationDestination(for: Destination.self) { destination in
                     switch destination {
@@ -32,7 +48,8 @@ struct MainView: View {
                         MainView()
                     }
                 }
-            }.padding(.horizontal, 100.0).background(Color.white).frame(maxWidth: .infinity, maxHeight: .infinity)
+            }.padding(.horizontal, 100.0).background(Color(red: 0.973, green: 0.973, blue: 0.973)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                
         }
     }
 }

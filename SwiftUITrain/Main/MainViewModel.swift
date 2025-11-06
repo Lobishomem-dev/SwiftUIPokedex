@@ -16,7 +16,8 @@ enum Destination: Hashable {
 }
 
 class MainViewModel: ObservableObject {
-    var path = NavigationPath()
+    @Published var path = NavigationPath()
+    @State var gifName: String?
  
     func goToList() {
         path.append(Destination.list)

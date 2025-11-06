@@ -18,7 +18,7 @@ struct DetailView: View {
     }
     
     var body: some View {
-        VStack(alignment: .center) {
+        VStack {
             Text(pokemon?.name.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold().padding(0.0)
             HStack {
                 AsyncImage(url: URL(string: imagePath() ?? "")) { image in
@@ -33,20 +33,23 @@ struct DetailView: View {
                 }
             }
             .frame(width: 300, height: 200.0)
-
-            Spacer()
-                .frame(height: 50.0)
-            Text(pokemon?.description ?? "")
-                .padding([.all], 20)
-                .clipShape(RoundedRectangle(cornerRadius: 15))
-                .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(style: StrokeStyle(lineWidth: 2)))
-                .background(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
-                
+            
+            VStack {
+                Text(pokemon?.description ?? "")
+                    .padding(.all, 20.0)
+                    .clipShape(RoundedRectangle(cornerRadius: 15))
+                    .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(style: StrokeStyle(lineWidth: 2)))
+                    .background(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
+                    .font(.custom("PokemonGb", size: 20))
+                    .containerRelativeFrame(.horizontal) { length, axis in
+                        length * 0.9
+                    }
+            }                
             Spacer()
             
         }
         .containerRelativeFrame(.horizontal) { length, axis in
-                            length 
+            length
                         }
         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
         .task {
