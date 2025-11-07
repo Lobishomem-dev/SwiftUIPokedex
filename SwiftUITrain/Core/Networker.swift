@@ -71,6 +71,13 @@ extension AppNetworker {
         }
         return urlString.toURL()
     }
+    
+    func getUrlForBoxImage(name: String?) -> URL {
+        guard let pokeName = name, let url = URL(string: config.boxSpritURL.replacingOccurrences(of: "$", with: pokeName)) else {
+            return URL(string: "")!
+        }
+        return url
+    }
 }
 
 extension String {

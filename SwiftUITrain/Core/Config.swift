@@ -23,6 +23,7 @@ class AppConfig: Codable, ObservableObject {
 struct Config: Codable {
     var host: String
     var logoURL: String
+    var boxSpritURL: String
     var endpoints: EndPoints
 }
 

@@ -1,6 +1,7 @@
 {
     "host": "https://pokeapi.co/api/v2/",
     "logoURL": "https://cdn.freebiesupply.com/images/large/2x/pokemon-logo-transparent.png",
+    "boxSpritURL": "https://raw.githubusercontent.com/msikma/pokesprite/master/pokemon-gen7x/regular/$.png",
     "endpoints": {
         "list": "pokedex/1",
         "detail": "pokemon/$",

@@ -28,5 +28,5 @@ struct PokemonEntry: Codable, Identifiable {
 }
 
 struct PokemonSpecie: Codable {
-    let name: String?
+    let name: String
 }

@@ -11,11 +11,12 @@ import SwiftUICore
 @MainActor
 final class ListViewModel: ObservableObject {
     let networker: AppNetworker
+    @Published var pokemonList: [PokemonEntry] = []
+
     
     init(){
         self.networker = AppNetworker.shared
     }
-    @Published var pokemonList: [PokemonEntry] = []
     
     func retrieveData() async {
         guard let dex = try? await networker.makeCall(for: PokedexList.self),
@@ -23,5 +24,21 @@ final class ListViewModel: ObservableObject {
         DispatchQueue.main.async {
             self.pokemonList = list
         }
+    }
+    
+    func getImageURL(name: String?) -> URL {
+        return networker.getUrlForBoxImage(name: name)
+    }
+    
+    func filteredPokemonList(searchText: String) -> [PokemonEntry] {
+        if searchText == "" {
+            return pokemonList
+        }
+        return pokemonList.filter({ if $0.specie?.name != nil, $0.specie?.name.lowercased().contains(searchText.lowercased()) ?? false {
+            return true
+        }
+            else {
+            return false
+            }  })
     }
 }
