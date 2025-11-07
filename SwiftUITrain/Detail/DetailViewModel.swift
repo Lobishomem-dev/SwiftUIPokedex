@@ -9,11 +9,16 @@ import Foundation
 import SwiftUICore
 import AVKit
 
+
+enum DetailSelections: String, CaseIterable {
+    case detail
+    case types
+}
+
 @MainActor
 final class DetailViewModel: ObservableObject {
-    @State var audioPlayer: AVAudioPlayer?
+    @Published var selectionMenu: DetailSelections = .detail
     let networker: AppNetworker
-    
     init(){
         self.networker = AppNetworker.shared
     }
@@ -37,12 +42,6 @@ final class DetailViewModel: ObservableObject {
         } else {
             return nil
         }
-    }
-    
-    func playDefaultCrie(cry: String) {
-        guard let url = URL(string: cry) else { return }
-        audioPlayer = try? AVAudioPlayer(contentsOf: url)
-        audioPlayer?.play()
     }
     
 }

@@ -25,6 +25,8 @@
 		298ADA632EBD41F3002FB4F9 /* Pokemon Hollow.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA622EBD41F3002FB4F9 /* Pokemon Hollow.ttf */; };
 		298ADA652EBD4227002FB4F9 /* Pokemon Solid.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA642EBD4227002FB4F9 /* Pokemon Solid.ttf */; };
 		298ADA6D2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 298ADA6C2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf */; };
+		298ADA6F2EBE4548002FB4F9 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA6E2EBE4540002FB4F9 /* Constants.swift */; };
+		298ADA732EBE5C54002FB4F9 /* DetailViewSubviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA722EBE5C54002FB4F9 /* DetailViewSubviews.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,6 +51,8 @@
 		298ADA622EBD41F3002FB4F9 /* Pokemon Hollow.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Hollow.ttf"; sourceTree = "<group>"; };
 		298ADA642EBD4227002FB4F9 /* Pokemon Solid.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Solid.ttf"; sourceTree = "<group>"; };
 		298ADA6C2EBD5CFA002FB4F9 /* PokemonGb-RAeo.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PokemonGb-RAeo.ttf"; sourceTree = "<group>"; };
+		298ADA6E2EBE4540002FB4F9 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		298ADA722EBE5C54002FB4F9 /* DetailViewSubviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewSubviews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +79,7 @@
 			children = (
 				298ADA272EBC15DB002FB4F9 /* Config.swift */,
 				298ADA282EBC15DB002FB4F9 /* Networker.swift */,
+				298ADA6E2EBE4540002FB4F9 /* Constants.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -85,6 +90,7 @@
 				298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */,
 				298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */,
 				298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */,
+				298ADA722EBE5C54002FB4F9 /* DetailViewSubviews.swift */,
 			);
 			path = Detail;
 			sourceTree = "<group>";
@@ -242,12 +248,14 @@
 				298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */,
 				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
 				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,
+				298ADA732EBE5C54002FB4F9 /* DetailViewSubviews.swift in Sources */,
 				298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */,
 				298ADA492EBC1B1F002FB4F9 /* AnimatedView.swift in Sources */,
 				298ADA422EBC15DB002FB4F9 /* ListViewModel.swift in Sources */,
 				298ADA432EBC15DB002FB4F9 /* MainView.swift in Sources */,
 				298ADA442EBC15DB002FB4F9 /* MainViewModel.swift in Sources */,
 				298ADA452EBC15DB002FB4F9 /* SwiftUITrainApp.swift in Sources */,
+				298ADA6F2EBE4548002FB4F9 /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

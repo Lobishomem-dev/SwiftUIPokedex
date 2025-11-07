@@ -18,13 +18,10 @@ struct ListView: View {
                 .multilineTextAlignment(.center)
                 .frame(width: 350, height: 50, alignment: .center)                .background(Color(hue: 0.643, saturation: 0.175, brightness: 0.996))
                 .clipShape(RoundedRectangle(cornerRadius: 15))
-                
+            
             List(viewModel.filteredPokemonList(searchText: filterName)) { poke in
                 ListCellView(poke: poke)
-                    .listRowBackground(
-                                Capsule()
-                                    .fill(Color(hue: 0.643, saturation: 0.175, brightness: 0.996))
-                            )
+                    .listRowBackground(Capsule().fill(Color(hue: 0.643, saturation: 0.175, brightness: 0.996)))
             }
             .listRowSpacing(5)
             .listStyle(.sidebar)
@@ -46,7 +43,7 @@ struct ListCellView: View {
     var body: some View {
         NavigationLink(value: Destination.detail(id: poke.id ?? 1)) {
             HStack {
-
+                
                 Text(poke.specie?.name.capitalized ?? "Pokemon")
                     .font(.custom("PokemonGb", size: 14))
                     .foregroundColor(Color.black)
@@ -70,11 +67,11 @@ struct ListCellView: View {
         if str.count == 1 {
             stringNumber = "00\(str)"
             return stringNumber
-
+            
         } else if str.count == 2 {
             stringNumber = "0\(str)"
             return stringNumber
-
+            
         }
         return stringNumber
     }

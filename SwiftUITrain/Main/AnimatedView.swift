@@ -14,6 +14,9 @@ struct GifView: View {
     
     var body: some View {
         VStack {
+            
+        }
+        VStack {
             if let gifImage {
                 gifImage
                     .resizable()
