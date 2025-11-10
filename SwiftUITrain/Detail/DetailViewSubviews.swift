@@ -13,7 +13,7 @@ extension DetailView {
         return VStack {
             Text(pokemon?.name?.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()
             HStack {
-                AsyncImage(url: URL(string: imagePath() ?? "")) { image in
+                AsyncImage(url: viewModel.imagePath(id: pokemon?.id ?? 1, isShiny: isShiny)) { image in
                     image.image?.resizable()
                 }
                 .frame(width: 200.0, height: 200.0)
@@ -45,3 +45,5 @@ extension DetailView {
         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
     }
 }
+
+

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		29406AA42EC273190034717C /* DetailConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29406AA32EC273140034717C /* DetailConstants.swift */; };
+		29406AA72EC27C3B0034717C /* TypesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29406AA62EC27C330034717C /* TypesListView.swift */; };
+		29406AAA2EC28EF60034717C /* VarietiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29406AA92EC28EF60034717C /* VarietiesView.swift */; };
 		298ADA3B2EBC15DB002FB4F9 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA272EBC15DB002FB4F9 /* Config.swift */; };
 		298ADA3C2EBC15DB002FB4F9 /* Networker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA282EBC15DB002FB4F9 /* Networker.swift */; };
 		298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */; };
@@ -30,6 +33,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		29406AA32EC273140034717C /* DetailConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailConstants.swift; sourceTree = "<group>"; };
+		29406AA62EC27C330034717C /* TypesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypesListView.swift; sourceTree = "<group>"; };
+		29406AA92EC28EF60034717C /* VarietiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VarietiesView.swift; sourceTree = "<group>"; };
 		298ADA272EBC15DB002FB4F9 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
 		298ADA282EBC15DB002FB4F9 /* Networker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networker.swift; sourceTree = "<group>"; };
 		298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
@@ -66,6 +72,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		29406AA52EC27C260034717C /* TypesView */ = {
+			isa = PBXGroup;
+			children = (
+				29406AA62EC27C330034717C /* TypesListView.swift */,
+			);
+			path = TypesView;
+			sourceTree = "<group>";
+		};
+		29406AA82EC28ED00034717C /* VarietiesView */ = {
+			isa = PBXGroup;
+			children = (
+				29406AA92EC28EF60034717C /* VarietiesView.swift */,
+			);
+			path = VarietiesView;
+			sourceTree = "<group>";
+		};
 		298AD8122EB961C5002FB4F9 = {
 			isa = PBXGroup;
 			children = (
@@ -87,10 +109,13 @@
 		298ADA2D2EBC15DB002FB4F9 /* Detail */ = {
 			isa = PBXGroup;
 			children = (
+				29406AA32EC273140034717C /* DetailConstants.swift */,
 				298ADA2A2EBC15DB002FB4F9 /* DetailView.swift */,
 				298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */,
 				298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */,
 				298ADA722EBE5C54002FB4F9 /* DetailViewSubviews.swift */,
+				29406AA52EC27C260034717C /* TypesView */,
+				29406AA82EC28ED00034717C /* VarietiesView */,
 			);
 			path = Detail;
 			sourceTree = "<group>";
@@ -247,11 +272,14 @@
 				298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */,
 				298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */,
 				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
+				29406AAA2EC28EF60034717C /* VarietiesView.swift in Sources */,
 				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,
 				298ADA732EBE5C54002FB4F9 /* DetailViewSubviews.swift in Sources */,
 				298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */,
 				298ADA492EBC1B1F002FB4F9 /* AnimatedView.swift in Sources */,
 				298ADA422EBC15DB002FB4F9 /* ListViewModel.swift in Sources */,
+				29406AA72EC27C3B0034717C /* TypesListView.swift in Sources */,
+				29406AA42EC273190034717C /* DetailConstants.swift in Sources */,
 				298ADA432EBC15DB002FB4F9 /* MainView.swift in Sources */,
 				298ADA442EBC15DB002FB4F9 /* MainViewModel.swift in Sources */,
 				298ADA452EBC15DB002FB4F9 /* SwiftUITrainApp.swift in Sources */,

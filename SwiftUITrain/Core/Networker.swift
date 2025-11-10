@@ -59,6 +59,8 @@ extension AppNetworker {
             return normalizeURL(config.endpoints.detail, with: optionalData)
         case is Species.Type:
             return normalizeURL(config.endpoints.aditionalData, with: optionalData)
+        case is TypesInformation.Type:
+            return normalizeURL(config.endpoints.typesInfo, with: optionalData)
         default:
             return normalizeURL("")
         }

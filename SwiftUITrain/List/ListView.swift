@@ -41,7 +41,7 @@ struct ListCellView: View {
     @StateObject private var viewModel = ListViewModel()
     var poke: PokemonEntry
     var body: some View {
-        NavigationLink(value: Destination.detail(id: poke.id ?? 1)) {
+        NavigationLink(value: Destination.detail(id: poke.id)) {
             HStack {
                 
                 Text(poke.specie?.name.capitalized ?? "Pokemon")

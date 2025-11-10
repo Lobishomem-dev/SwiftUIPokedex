@@ -24,6 +24,8 @@ struct Config: Codable {
     var host: String
     var logoURL: String
     var boxSpritURL: String
+    var frontImageRegular: String
+    var frontImageShiny: String
     var endpoints: EndPoints
 }
 
@@ -31,4 +33,5 @@ struct EndPoints: Codable {
     var list: String
     var detail: String
     var aditionalData: String
+    var typesInfo: String
 }

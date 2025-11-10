@@ -18,7 +18,7 @@ struct PokedexList: Codable {
 }
 
 struct PokemonEntry: Codable, Identifiable {
-    let id: Int?
+    let id: Int
     let specie: PokemonSpecie?
     
     enum CodingKeys: String, CodingKey {

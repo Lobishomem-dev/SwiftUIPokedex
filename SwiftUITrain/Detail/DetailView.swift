@@ -19,18 +19,35 @@ struct DetailView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             TabView {
-                        flavorAndImageView
-                            .tabItem {
-                                Label("Detail", systemImage: "1.square.fill")
-                            }
-
-                        Text("Types")
-                            .tabItem {
-                                Label("Types", systemImage: "2.square.fill")
-                            }
+                flavorAndImageView
+                    .tabItem {
+                        Label("Detail", systemImage: "1.square.fill")
                     }
-        }.task {
-            await get()
+                
+                TypesListView(types: pokemon?.types)
+                    .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+                    .tabItem {
+                        Label("Types", systemImage: "2.square.fill")
+                    }
+                if let varieties = pokemon?.species?.varieties, varieties.count > 1 {
+                    VarietiesView(varieties: varieties)
+                        .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+                        .tabItem {
+                            Label("Varieties", systemImage: "3.square.fill")
+                        }
+                }
+                Text("Stats")
+                    .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+                    .tabItem {
+                        Label("Stats", systemImage: "3.square.fill")
+                    }
+            }
+            .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+            .containerRelativeFrame(.horizontal) { length, axis in
+                length }
+            .task {
+                await get()
+            }
         }
     }
     
@@ -38,15 +55,8 @@ struct DetailView: View {
         self.pokemon = await viewModel.retrievePokemon(id: id)
 
     }
-        func imagePath() -> String? {
-            if isShiny {
-                return pokemon?.sprites?.other?.officialArtwork?.front_shiny
-            } else {
-                return pokemon?.sprites?.other?.officialArtwork?.front_default
-            }
-        }
     }
 
 #Preview {
-    DetailView(id: 1025)
+    DetailView(id: 78)
 }

@@ -13,25 +13,34 @@ struct Pokemon: Codable {
     let cries: Cries?
     let forms: [Form]?
     let height: Int?
-    let id: Int?
+    let id: Int
     let is_default: Bool?
     let location_area_encounters: String?
     let name: String?
     let order: Int?
-    let sprites: Sprites?
     let stats: [Stats]?
-    let types: [PokemonType]
+    var species: Species?
+    var types: [PokemonTypes]
     let weight: Int?
     var description: String?
 }
-struct PokemonTypes: Codable {
-    let slot: Int?
-    let type: PokemonType?
+struct PokemonTypes: Codable, Identifiable {
+    let id: Int
+    var type: PokemonType
+    var url: String?
+    
+    enum CodingKeys: String, CodingKey {
+        case id = "slot"
+        case type
+        case url
+    }
 }
 struct PokemonType: Codable {
-    let name: String?
+    let name: String
     let url: String?
+    var id: Int?
 }
+
 struct Stats: Codable {
     let base_stat: Int?
     let effort: Int?
@@ -42,68 +51,28 @@ struct Stat: Codable {
     let name: String?
     let url: String?
 }
-struct Sprites: Codable {
-    let back_default: String?
-    let back_female: String?
-    let back_shiny: String?
-    let back_shiny_female: String?
-    let front_default: String?
-    let front_female: String?
-    let front_shiny: String?
-    let front_shiny_female: String?
-    let other: Other?
-}
 
-struct Icons: Codable {
-    let front_default: String?
-    let front_female: String?
-}
-
-struct Other: Codable {
-    let dreamWorld: Dream_world?
-    let home: Home?
-    let officialArtwork: OfficialArtwork?
-    let showdown: Showdown?
-    
-    enum CodingKeys: String, CodingKey {
-        case dreamWorld = "dream_world"
-        case home
-        case officialArtwork = "official-artwork"
-        case showdown
-    }
-}
-
-struct Showdown: Codable {
-    let back_default: String?
-    let back_female: String?
-    let back_shiny: String?
-    let back_shiny_female: String?
-    let front_default: String?
-    let front_female: String?
-    let front_shiny: String?
-    let front_shiny_female: String?
-}
-struct OfficialArtwork: Codable {
-    let front_default: String?
-    let front_shiny: String?
-}
-struct Home: Codable {
-    let front_default: String?
-    let front_female: String?
-    let front_shiny: String?
-    let front_shiny_female: String?
-}
-struct Dream_world: Codable {
-    let front_default: String?
-    let front_female: String?
-}
 struct Species: Codable {
     let name: String?
     let descriptions: [PokemonDescription]?
+    let captureRate: Int?
+    let varieties: [PokemonVarieties]?
     
     enum CodingKeys: String, CodingKey {
         case name
         case descriptions = "flavor_text_entries"
+        case captureRate = "capture_rate"
+        case varieties
+    }
+}
+
+struct PokemonVarieties: Codable {
+    let isDefault: Bool?
+    let form: Form?
+    
+    enum CodingKeys: String, CodingKey {
+        case isDefault = "is_default"
+        case form = "pokemon"
     }
 }
 
@@ -142,4 +111,55 @@ struct Abilitie: Codable {
 struct Ability: Codable {
     let name: String?
     let url: String?
+}
+
+struct TypesInformation : Codable {
+    let sprites: TypesSprites
+    let damageRelations: DamageRelations?
+    
+    enum CodingKeys: String, CodingKey {
+        case sprites
+        case damageRelations = "damage_relations"
+    }
+}
+
+struct TypesSprites: Codable {
+    let lastGen: LastestGenerationSprites
+    
+    enum CodingKeys: String, CodingKey {
+        case lastGen = "generation-vii"
+    }
+}
+
+struct LastestGenerationSprites: Codable {
+    let letsGo: LetsGOSprites
+    
+    enum CodingKeys: String, CodingKey {
+        case letsGo = "lets-go-pikachu-lets-go-eevee"
+    }
+}
+struct LetsGOSprites: Codable {
+    let url: String?
+    
+    enum CodingKeys: String, CodingKey {
+        case url = "name_icon"
+    }
+}
+
+struct DamageRelations: Codable {
+    let dobleDamageFrom: [PokemonType]?
+    let dobleDamageTo: [PokemonType]?
+    let halfDamageFrom: [PokemonType]?
+    let halfDamageTo: [PokemonType]?
+    let noDamageFrom: [PokemonType]?
+    let noDamageTo: [PokemonType]?
+    
+    enum CodingKeys: String, CodingKey {
+        case dobleDamageFrom = "double_damage_from"
+        case dobleDamageTo = "double_damage_to"
+        case halfDamageFrom = "half_damage_from"
+        case halfDamageTo = "half_damage_to"
+        case noDamageFrom = "no_damage_from"
+        case noDamageTo = "no_damage_to"
+    }
 }

@@ -9,25 +9,29 @@ import Foundation
 import SwiftUICore
 import AVKit
 
-
-enum DetailSelections: String, CaseIterable {
-    case detail
-    case types
-}
-
 @MainActor
 final class DetailViewModel: ObservableObject {
-    @Published var selectionMenu: DetailSelections = .detail
+    var config: Config
     let networker: AppNetworker
     init(){
+        guard let config = AppConfig().config else {
+            fatalError("Config not found")
+        }
+        self.config = config
         self.networker = AppNetworker.shared
     }
-
+    
     func retrievePokemon(id: Int) async -> Pokemon? {
-        var pokemon = try? await networker.makeCall(for: Pokemon.self, optionalData: id)
+        let pokemon = try? await networker.makeCall(for: Pokemon.self, optionalData: id)
+
+        
+        guard var poke = pokemon else { return nil }
         let specie = await retrievePokemonSpecie(id: id)
-        pokemon?.description = getDescriptionFromSpecie(for: specie)
-        return pokemon
+        poke.description = getDescriptionFromSpecie(for: specie)
+        poke.species = specie
+        let types = await getTypeInformation(pokemon: poke)
+        poke.types = types
+        return poke
     }
     
     func retrievePokemonSpecie(id: Int) async -> Species? {
@@ -44,4 +48,28 @@ final class DetailViewModel: ObservableObject {
         }
     }
     
+    func getTypeInformation(pokemon: Pokemon) async -> [PokemonTypes] {
+        var newTypes: [PokemonTypes] = []
+        for type in pokemon.types {
+            var typedesc = type
+            typedesc.type.id = getTypeID(for: typedesc.type.name)
+            let info = await retrieveTypeInfo(id: typedesc.type.id ?? 1)
+            let newType = PokemonTypes(id: type.id, type: typedesc.type, url: info?.sprites.lastGen.letsGo.url)
+            newTypes.append(newType)
+        }
+        return newTypes
+    }
+    
+    func retrieveTypeInfo(id: Int) async -> TypesInformation? {
+        return try? await networker.makeCall(for: TypesInformation.self, optionalData: id)
+    }
+    
+    func imagePath(id: Int, isShiny: Bool) -> URL? {
+        if isShiny {
+            return URL(string: config.frontImageShiny.replacingOccurrences(of: "$", with: String(id)))
+        } else {
+            return URL(string:config.frontImageRegular.replacingOccurrences(of: "$", with: String(id )))
+        }
+    }
+
 }
