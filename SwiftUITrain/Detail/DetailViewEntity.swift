@@ -7,8 +7,8 @@
 
 import Foundation
 
-struct Pokemon: Codable {
-    let abilities: [Abilitie]?
+struct Pokemon: Codable, Identifiable {
+    var abilities: [Abilitie]?
     let base_experience: Int?
     let cries: Cries?
     let forms: [Form]?
@@ -54,7 +54,7 @@ struct Stat: Codable {
 
 struct Species: Codable {
     let name: String?
-    let descriptions: [PokemonDescription]?
+    let descriptions: [ApiFlavorType]?
     let captureRate: Int?
     let varieties: [PokemonVarieties]?
     
@@ -76,9 +76,9 @@ struct PokemonVarieties: Codable {
     }
 }
 
-struct PokemonDescription: Codable {
+struct ApiFlavorType: Codable {
     let text: String?
-    let language: FlavorLanguage?
+    let language: ApiLenguageType?
     
     enum CodingKeys: String, CodingKey {
         case text = "flavor_text"
@@ -86,7 +86,7 @@ struct PokemonDescription: Codable {
     }
 }
 
-struct FlavorLanguage: Codable {
+struct ApiLenguageType: Codable {
     let name: String?
 }
 
@@ -103,14 +103,27 @@ struct Cries: Codable {
     let latest: String?
     let legacy: String?
 }
-struct Abilitie: Codable {
-    let ability: Ability?
-    let is_hidden: Bool?
-    let slot: Int?
+struct Abilitie: Codable, Identifiable {
+    var ability: Ability?
+    let isHidden: Bool?
+    let id: Int?
+    
+    enum CodingKeys: String, CodingKey {
+        case ability
+        case isHidden = "is_hidden"
+        case id = "slot"
+    }
 }
 struct Ability: Codable {
-    let name: String?
+    var name: String?
+    var description: String?
     let url: String?
+    let names: [AbilityNames]?
+    let descriptions: [ApiFlavorType]?
+}
+struct AbilityNames: Codable {
+    let language: ApiLenguageType?
+    let name: String?
 }
 
 struct TypesInformation : Codable {

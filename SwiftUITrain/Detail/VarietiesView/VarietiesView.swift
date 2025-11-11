@@ -22,7 +22,7 @@ struct VarietiesView: View {
                                 .shadow(radius: 5)
                                 .multilineTextAlignment(.center)
                             Spacer()
-                            AsyncImage(url: viewModel.imagePath(id: getIdFromUrl(item.form?.url))) { image in
+                            AsyncImage(url: viewModel.imagePath(id: viewModel.getIdFromUrl(separator: "n/" ,_: item.form?.url))) { image in
                                         image
                                             .resizable()
                                             .scaledToFit()
@@ -43,14 +43,6 @@ struct VarietiesView: View {
         }
         .scrollContentBackground(.hidden)
         .background(backgroundColor)
-        
-    }
-    
-    func getIdFromUrl(_ url: String?) -> Int {
-        guard let url = url else { return 0 }
-        let id = url.split(separator: "n/").last?.replacingOccurrences(of: "/", with: "") ?? ""
-        let idInt = Int(id) ?? 0
-        return idInt
     }
 }
 

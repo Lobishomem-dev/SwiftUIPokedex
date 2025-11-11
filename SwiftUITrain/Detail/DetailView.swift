@@ -10,9 +10,10 @@ import SwiftUI
 struct DetailView: View {
     @StateObject var viewModel = DetailViewModel.shared
     @State var id: Int
-    @State var pokemon: Pokemon?
+    @State var pokemon: Pokemon
     init(id: Int) {
         self.id = id
+        self.pokemon = Pokemon(abilities: nil, base_experience: nil, cries: nil, forms: nil, height: nil, id: 0, is_default: false, location_area_encounters: nil, name: nil, order: nil, stats: nil, types: [], weight: nil)
     }
     
     var body: some View {
@@ -23,23 +24,18 @@ struct DetailView: View {
                         Label("Detail", systemImage: "1.square.fill")
                     }
                 
-                TypesListView(types: pokemon?.types)
+                TypesListView(types: pokemon.types)
                     .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
                     .tabItem {
                         Label("Types", systemImage: "2.square.fill")
                     }
-                if let varieties = pokemon?.species?.varieties, varieties.count > 1 {
+                if let varieties = pokemon.species?.varieties, varieties.count > 1 {
                     VarietiesView(backgroundColor: Color(hue: 0.602, saturation: 0.245, brightness: 0.859), varieties: varieties)
                         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
                         .tabItem {
                             Label("Varieties", systemImage: "3.square.fill")
                         }
                 }
-                Text("Stats")
-                    .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
-                    .tabItem {
-                        Label("Stats", systemImage: "3.square.fill")
-                    }
             }
             .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
             .containerRelativeFrame(.horizontal) { length, axis in
@@ -53,10 +49,11 @@ struct DetailView: View {
     }
     
     func get() async {
-        self.pokemon = await viewModel.retrievePokemon(id: id)
-
+        guard let poke = await viewModel.retrievePokemon(id: id) else { return }
+        self.pokemon = poke
     }
-    }
+    
+}
 
 #Preview {
     DetailView(id: 78)

@@ -8,6 +8,7 @@
         "list": "pokedex/1",
         "detail": "pokemon/$",
         "aditionalData": "pokemon-species/$",
-        "typesInfo": "type/$"
+        "typesInfo": "type/$",
+        "abilities": "ability/$",
     }
 }

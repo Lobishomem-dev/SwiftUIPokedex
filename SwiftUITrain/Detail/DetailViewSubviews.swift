@@ -11,9 +11,9 @@ import SwiftUI
 extension DetailView {
     var flavorAndImageView: some View {
         return VStack {
-            Text(pokemon?.name?.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()
+            Text(pokemon.name?.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()
             HStack {
-                AsyncImage(url: viewModel.imagePath(id: pokemon?.id ?? 1)) { image in
+                AsyncImage(url: viewModel.imagePath(id: pokemon.id)) { image in
                     image.image?.resizable()
                 }
                 .frame(width: 200.0, height: 200.0)
@@ -30,7 +30,7 @@ extension DetailView {
             .frame(width: 300, height: 200.0)
             
             VStack {
-                Text(pokemon?.description ?? "")
+                Text(pokemon.description ?? "")
                     .multilineTextAlignment(.leading)
                     .padding([.top, .leading, .bottom], 10.0)
                     .background(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
@@ -39,13 +39,63 @@ extension DetailView {
             .clipShape(RoundedRectangle(cornerRadius: 15))
             .overlay(RoundedRectangle(cornerRadius: 15).strokeBorder(style: StrokeStyle(lineWidth: 2)))
             .padding(.horizontal, 12.0)
-
+            Spacer()
+            SingleObjectView
             Spacer()
         }
         .containerRelativeFrame(.horizontal) { length, axis in
             length }
         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
     }
+    
+    var SingleObjectView: some View {
+            List {
+                Section("Detalles") {
+                    HStack {
+                        Text("# Pokedex")
+                        Spacer()
+                        Text("\(pokemon.id)")
+                    }
+                    HStack {
+                        Text("Altura")
+                        Spacer()
+                        Text(getHeight(height: pokemon.height))
+                    }
+                    HStack {
+                        Text("Peso")
+                        Spacer()
+                        Text(getWeight(weight: pokemon.weight))
+                    }
+                }
+                .listRowBackground(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
+                Section("Habilidades") {
+                    ForEach(pokemon.abilities ?? []) { ability in
+                        Text(ability.ability?.name ?? "")
+                    }
+                }
+                .listRowBackground(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
+            }
+            .scrollContentBackground(.hidden)
+            .navigationTitle("Object Details")
+    }
+    
+    func getHeight(height: Int?) -> String {
+        guard let height = height else {
+            return "0m"
+        }
+        let normalMetters = Double(height) / 10
+        return "\(normalMetters)m"
+    }
+    
+    func getWeight(weight: Int?) -> String {
+        guard let weight = weight else {
+            return "0kg"
+        }
+        let normalKg = Double(weight) / 10
+
+        return "\(normalKg)kg"
+    }
 }
+
 
 

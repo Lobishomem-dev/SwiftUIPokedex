@@ -35,11 +35,25 @@ final class DetailViewModel: ObservableObject {
         poke.species = specie
         let types = await getTypeInformation(pokemon: poke)
         poke.types = types
+        var newAbilities: [Abilitie] = []
+        for ability in poke.abilities ?? [] {
+            let abilityInfo = await retrievePokemonAbility(id: getIdFromUrl(separator: "ability/" ,_: ability.ability?.url))
+            var newAbility = ability
+            newAbility.ability?.name = getSpanishAbilityName(for: abilityInfo)
+            newAbility.ability?.description = getSpanishDescriptionForAbility(for: abilityInfo)
+            newAbilities.append(newAbility)
+        }
+        poke.abilities = newAbilities
+        
         return poke
     }
     
     func retrievePokemonSpecie(id: Int) async -> Species? {
         return try? await networker.makeCall(for: Species.self, optionalData: id)
+    }
+    
+    func retrievePokemonAbility(id: Int) async -> Ability? {
+        return try? await networker.makeCall(for: Ability.self, optionalData: id)
     }
     
     func getDescriptionFromSpecie(for specie: Species?) -> String? {
@@ -52,6 +66,24 @@ final class DetailViewModel: ObservableObject {
         }
     }
     
+    func getSpanishAbilityName(for ability: Ability?) -> String? {
+        if let name = ability?.names?.first(where: { $0.language?.name == "es" })?.name {
+            return name
+        } else if let enName = ability?.names?.first(where: { $0.language?.name == "en" })?.name {
+            return enName
+        } else {
+            return nil
+        }
+    }
+    func getSpanishDescriptionForAbility(for ability: Ability?) -> String? {
+        if let name = ability?.descriptions?.first(where: { $0.language?.name == "es" })?.text {
+            return name
+        } else if let enName = ability?.descriptions?.first(where: { $0.language?.name == "en" })?.text {
+            return enName
+        } else {
+            return nil
+        }
+    }
     func getTypeInformation(pokemon: Pokemon) async -> [PokemonTypes] {
         var newTypes: [PokemonTypes] = []
         for type in pokemon.types {
@@ -74,6 +106,13 @@ final class DetailViewModel: ObservableObject {
         } else {
             return URL(string:config.frontImageRegular.replacingOccurrences(of: "$", with: String(id )))
         }
+    }
+    
+    func getIdFromUrl(separator: String ,_ url: String?) -> Int {
+        guard let url = url else { return 0 }
+        let id = url.split(separator: separator).last?.replacingOccurrences(of: "/", with: "") ?? ""
+        let idInt = Int(id) ?? 0
+        return idInt
     }
 
 }

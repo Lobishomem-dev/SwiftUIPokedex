@@ -61,6 +61,8 @@ extension AppNetworker {
             return normalizeURL(config.endpoints.aditionalData, with: optionalData)
         case is TypesInformation.Type:
             return normalizeURL(config.endpoints.typesInfo, with: optionalData)
+        case is Ability.Type:
+            return normalizeURL(config.endpoints.abilities, with: optionalData)
         default:
             return normalizeURL("")
         }

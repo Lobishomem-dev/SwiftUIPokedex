@@ -34,4 +34,5 @@ struct EndPoints: Codable {
     var detail: String
     var aditionalData: String
     var typesInfo: String
+    var abilities: String
 }

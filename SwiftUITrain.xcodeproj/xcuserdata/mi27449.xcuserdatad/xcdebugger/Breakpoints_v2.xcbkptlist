@@ -7,33 +7,93 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "97A5FD14-214D-45A0-AF2F-5AD369B4AA4D"
+            uuid = "3166065E-C0FA-4287-ADEA-417B591B9772"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "SwiftUITrain/Detail/DetailViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "75"
-            endingLineNumber = "75"
-            landmarkName = "imagePath(id:)"
+            startingLineNumber = "48"
+            endingLineNumber = "48"
+            landmarkName = "retrievePokemon(id:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "3166065E-C0FA-4287-ADEA-417B591B9772 - 51a560b431c6c0ef"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(7) suspend resume partial function for SwiftUITrain.DetailViewModel.retrievePokemon(id: Swift.Int) async -&gt; Swift.Optional&lt;SwiftUITrain.Pokemon&gt;"
+                  moduleName = "SwiftUITrain.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mi27449/Documents/Training/SwiftUITrain/SwiftUITrain/Detail/DetailViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "48"
+                  endingLineNumber = "48">
+               </Location>
+               <Location
+                  uuid = "3166065E-C0FA-4287-ADEA-417B591B9772 - 7134df050f9b1ced"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(9) suspend resume partial function for SwiftUITrain.DetailViewModel.retrievePokemon(id: Swift.Int) async -&gt; Swift.Optional&lt;SwiftUITrain.Pokemon&gt;"
+                  moduleName = "SwiftUITrain.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mi27449/Documents/Training/SwiftUITrain/SwiftUITrain/Detail/DetailViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "48"
+                  endingLineNumber = "48">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "40CFF8E3-1142-4C67-BF86-FA7025D6228D"
+            uuid = "A7371912-74D1-406F-A020-96FA046CF1B8"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
             filePath = "SwiftUITrain/Detail/DetailViewModel.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "73"
-            endingLineNumber = "73"
-            landmarkName = "imagePath(id:)"
+            startingLineNumber = "115"
+            endingLineNumber = "115"
+            landmarkName = "getIdFromUrl(separator:_:)"
             landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "A7371912-74D1-406F-A020-96FA046CF1B8 - 4c5e5345eac773e2"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "SwiftUITrain.DetailViewModel.getIdFromUrl(Swift.Optional&lt;Swift.String&gt;) -&gt; Swift.Int"
+                  moduleName = "SwiftUITrain.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mi27449/Documents/Training/SwiftUITrain/SwiftUITrain/Detail/DetailViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "115"
+                  endingLineNumber = "115">
+               </Location>
+               <Location
+                  uuid = "A7371912-74D1-406F-A020-96FA046CF1B8 - 45b24660616acafd"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "SwiftUITrain.DetailViewModel.getIdFromUrl(separator: Swift.String, _: Swift.Optional&lt;Swift.String&gt;) -&gt; Swift.Int"
+                  moduleName = "SwiftUITrain.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mi27449/Documents/Training/SwiftUITrain/SwiftUITrain/Detail/DetailViewModel.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "115"
+                  endingLineNumber = "115">
+               </Location>
+            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>
