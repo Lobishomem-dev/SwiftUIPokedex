@@ -8,21 +8,42 @@
 import SwiftUI
 
 struct VarietiesView: View {
-    @StateObject var viewModel = DetailViewModel()
+    @StateObject var viewModel = DetailViewModel.shared
+    var backgroundColor: Color
     var varieties: [PokemonVarieties]
     var body: some View {
         List {
-            VStack {
                 ForEach(varieties, id: \.form?.name) { item in
                     if !(item.isDefault ?? true) {
-                        Text(item.form?.name ?? "")
-                            .multilineTextAlignment(.center)
-                        AsyncImage(url: viewModel.imagePath(id: getIdFromUrl(item.form?.url), isShiny: false))
+                        VStack {
+                            Text(item.form?.name?.capitalized ?? "")
+                                .font(CustomFont.titleSolid.font(size: 25))
+                                .foregroundStyle(Color(hue: 0.763, saturation: 0.693, brightness: 0.526))
+                                .shadow(radius: 5)
+                                .multilineTextAlignment(.center)
+                            Spacer()
+                            AsyncImage(url: viewModel.imagePath(id: getIdFromUrl(item.form?.url))) { image in
+                                        image
+                                            .resizable()
+                                            .scaledToFit()
+                                    } placeholder: {
+                                        ProgressView()
+                                    }
+                                    .containerRelativeFrame(.horizontal) { length, axis in
+                                        length * 0.9}
+                        }
+                        .containerRelativeFrame(.horizontal) { length, axis in
+                            length }
                     }
                 }
-            }
-
+                .containerRelativeFrame(.horizontal) { length, axis in
+                    length }
+                .listRowBackground(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+            
         }
+        .scrollContentBackground(.hidden)
+        .background(backgroundColor)
+        
     }
     
     func getIdFromUrl(_ url: String?) -> Int {
@@ -34,5 +55,5 @@ struct VarietiesView: View {
 }
 
 #Preview {
-    VarietiesView(varieties:[PokemonVarieties(isDefault: false, form: Form(name: "rapidash-Galar", url: "https://pokeapi.co/api/v2/pokemon/10163/")),])
+    VarietiesView(backgroundColor: Color(hue: 0.602, saturation: 0.245, brightness: 0.859), varieties:[PokemonVarieties(isDefault: false, form: Form(name: "rapidash-Galar", url: "https://pokeapi.co/api/v2/pokemon/10163/")),])
 }

@@ -13,7 +13,7 @@ extension DetailView {
         return VStack {
             Text(pokemon?.name?.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()
             HStack {
-                AsyncImage(url: viewModel.imagePath(id: pokemon?.id ?? 1, isShiny: isShiny)) { image in
+                AsyncImage(url: viewModel.imagePath(id: pokemon?.id ?? 1)) { image in
                     image.image?.resizable()
                 }
                 .frame(width: 200.0, height: 200.0)
@@ -22,7 +22,7 @@ extension DetailView {
                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color.white, lineWidth: 4).shadow(color: Color.black, radius: 10)
                 )
                 VStack {
-                    Toggle("Shiny", isOn: $isShiny).fontDesign(.serif).font(.system(size: 13))
+                    Toggle("Shiny", isOn: $viewModel.isShiny).fontDesign(.serif).font(.system(size: 13))
                     Spacer()
                 }
             }
@@ -42,6 +42,8 @@ extension DetailView {
 
             Spacer()
         }
+        .containerRelativeFrame(.horizontal) { length, axis in
+            length }
         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
     }
 }

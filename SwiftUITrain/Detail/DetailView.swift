@@ -8,10 +8,9 @@
 import SwiftUI
 
 struct DetailView: View {
-    @StateObject var viewModel = DetailViewModel()
+    @StateObject var viewModel = DetailViewModel.shared
     @State var id: Int
     @State var pokemon: Pokemon?
-    @State  var isShiny = false
     init(id: Int) {
         self.id = id
     }
@@ -30,7 +29,7 @@ struct DetailView: View {
                         Label("Types", systemImage: "2.square.fill")
                     }
                 if let varieties = pokemon?.species?.varieties, varieties.count > 1 {
-                    VarietiesView(varieties: varieties)
+                    VarietiesView(backgroundColor: Color(hue: 0.602, saturation: 0.245, brightness: 0.859), varieties: varieties)
                         .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
                         .tabItem {
                             Label("Varieties", systemImage: "3.square.fill")
@@ -49,6 +48,8 @@ struct DetailView: View {
                 await get()
             }
         }
+        .containerRelativeFrame(.horizontal) { length, axis in
+            length }
     }
     
     func get() async {

@@ -13,13 +13,17 @@ import AVKit
 final class DetailViewModel: ObservableObject {
     var config: Config
     let networker: AppNetworker
-    init(){
+    
+    static let shared = DetailViewModel()
+    private init(){
         guard let config = AppConfig().config else {
             fatalError("Config not found")
         }
         self.config = config
         self.networker = AppNetworker.shared
     }
+    
+    @Published  var isShiny = false
     
     func retrievePokemon(id: Int) async -> Pokemon? {
         let pokemon = try? await networker.makeCall(for: Pokemon.self, optionalData: id)
@@ -64,7 +68,7 @@ final class DetailViewModel: ObservableObject {
         return try? await networker.makeCall(for: TypesInformation.self, optionalData: id)
     }
     
-    func imagePath(id: Int, isShiny: Bool) -> URL? {
+    func imagePath(id: Int) -> URL? {
         if isShiny {
             return URL(string: config.frontImageShiny.replacingOccurrences(of: "$", with: String(id)))
         } else {
