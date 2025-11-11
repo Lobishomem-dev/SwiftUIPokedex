@@ -70,7 +70,7 @@ extension DetailView {
                 .listRowBackground(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
                 Section("Habilidades") {
                     ForEach(pokemon.abilities ?? []) { ability in
-                        Text(ability.ability?.name ?? "")
+                        AbilityCellStyle(ability: ability)
                     }
                 }
                 .listRowBackground(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
@@ -78,6 +78,8 @@ extension DetailView {
             .scrollContentBackground(.hidden)
             .navigationTitle("Object Details")
     }
+    
+
     
     func getHeight(height: Int?) -> String {
         guard let height = height else {
@@ -97,5 +99,25 @@ extension DetailView {
     }
 }
 
+struct AbilityCellStyle: View {
+    @State var showingAlert = false
+
+    var ability: Abilitie
+    
+   var body: some View {
+       HStack {
+           Text(ability.ability?.name ?? "")
+           Spacer()
+           Button("?") {
+               showingAlert = true
+           }
+           .alert(ability.ability?.description ?? "", isPresented: $showingAlert) {
+               Button("OK", role: .cancel) {
+                   showingAlert = false
+               }
+           }
+       }
+    }
+}
 
 

@@ -11,6 +11,7 @@ struct DetailView: View {
     @StateObject var viewModel = DetailViewModel.shared
     @State var id: Int
     @State var pokemon: Pokemon
+    
     init(id: Int) {
         self.id = id
         self.pokemon = Pokemon(abilities: nil, base_experience: nil, cries: nil, forms: nil, height: nil, id: 0, is_default: false, location_area_encounters: nil, name: nil, order: nil, stats: nil, types: [], weight: nil)
@@ -53,6 +54,17 @@ struct DetailView: View {
         self.pokemon = poke
     }
     
+}
+struct PopoverContent: View {
+    var body: some View {
+        NavigationView {
+            Text("This is the popover content!")
+                .padding()
+                .navigationTitle("Popover")
+        }
+        // Add a frame to control the popover size (optional)
+        .frame(minWidth: 300, minHeight: 200)
+    }
 }
 
 #Preview {

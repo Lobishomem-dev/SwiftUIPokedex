@@ -23,7 +23,7 @@ final class DetailViewModel: ObservableObject {
         self.networker = AppNetworker.shared
     }
     
-    @Published  var isShiny = false
+    @Published var isShiny = false
     
     func retrievePokemon(id: Int) async -> Pokemon? {
         let pokemon = try? await networker.makeCall(for: Pokemon.self, optionalData: id)
@@ -75,15 +75,17 @@ final class DetailViewModel: ObservableObject {
             return nil
         }
     }
+    
     func getSpanishDescriptionForAbility(for ability: Ability?) -> String? {
-        if let name = ability?.descriptions?.first(where: { $0.language?.name == "es" })?.text {
-            return name
-        } else if let enName = ability?.descriptions?.first(where: { $0.language?.name == "en" })?.text {
-            return enName
+        if let desc = ability?.descriptions?.first(where: { $0.language?.name == "es" })?.text {
+            return desc
+        } else if let enDesc = ability?.descriptions?.first(where: { $0.language?.name == "en" })?.text {
+            return enDesc
         } else {
             return nil
         }
     }
+    
     func getTypeInformation(pokemon: Pokemon) async -> [PokemonTypes] {
         var newTypes: [PokemonTypes] = []
         for type in pokemon.types {

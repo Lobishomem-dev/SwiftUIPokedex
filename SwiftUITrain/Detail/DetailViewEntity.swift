@@ -120,7 +120,15 @@ struct Ability: Codable {
     let url: String?
     let names: [AbilityNames]?
     let descriptions: [ApiFlavorType]?
+    
+    enum CodingKeys: String, CodingKey {
+        case name
+        case descriptions = "flavor_text_entries"
+        case url
+        case names
+    }
 }
+
 struct AbilityNames: Codable {
     let language: ApiLenguageType?
     let name: String?
