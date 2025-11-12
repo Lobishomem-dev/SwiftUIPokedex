@@ -88,6 +88,7 @@ class AudioPlayerManager: NSObject , ObservableObject, @preconcurrency AVAudioPl
             do {
                 musicPalyer = try AVAudioPlayer(contentsOf: url)
                 musicPalyer?.delegate = self
+                musicPalyer?.volume = 0.2
                 musicPalyer?.play()
                 isPlaying = true
             } catch {
