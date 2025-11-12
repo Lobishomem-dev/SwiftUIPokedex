@@ -15,7 +15,9 @@ enum Destination: Hashable {
     case detail(id: Int)
 }
 
+@MainActor
 class MainViewModel: ObservableObject {
+    static let shared = MainViewModel()
     @Published var path = NavigationPath()
     @State var gifName: String?
  

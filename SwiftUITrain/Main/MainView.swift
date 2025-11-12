@@ -6,10 +6,12 @@
 //
 
 import SwiftUI
+import Foundation
 
 struct MainView: View {
+    @StateObject var soundManager = AudioPlayerManager.shared
     @StateObject private var appConfig = AppConfig()
-    @StateObject private var viewModel = MainViewModel()
+    @StateObject private var viewModel = MainViewModel.shared
     var logoURL = URL(string: AppConfig().config?.logoURL ?? "")
     
     var body: some View {
@@ -35,8 +37,17 @@ struct MainView: View {
                         }
                     }
             }.padding(.horizontal, 100.0).background(Color(red: 0.973, green: 0.973, blue: 0.973)).frame(maxWidth: .infinity, maxHeight: .infinity)
+                .onAppear {
+                    soundManager.setupAudioSession()
+                    soundManager.stop()
+                    soundManager.playlist = ["Intro","Title"]
+                    soundManager.playPause()
+                }
+                .environmentObject(soundManager)
             
         }
+        
+        
     }
     
     struct titleView: View {
@@ -65,6 +76,9 @@ struct MainView: View {
                         .shadow(color: Color(red: 0.115, green: 0.282, blue: 0.505),radius: 1)
                         .foregroundColor(Color(red: 0.97, green: 0.788, blue: 0.017))
                 }
+                .simultaneousGesture(TapGesture().onEnded {
+                    AudioPlayerManager.shared.soundEffect(name: "selection")
+                })
             }
         }
     }

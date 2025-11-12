@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ListView: View {
+    @EnvironmentObject var audioPlayerManager: AudioPlayerManager
     @StateObject private var viewModel = ListViewModel()
     @State private var filterName: String = ""
     var backgroundColor: Color = Color(hue: 0.563, saturation: 0.525, brightness: 0.794)
@@ -31,8 +32,18 @@ struct ListView: View {
             .scrollContentBackground(.hidden)
             .background(backgroundColor)
             
-            
+            .onAppear {
+                changeSound()
+            }
         }.background(backgroundColor)
+    }
+    
+    func changeSound() {
+        if audioPlayerManager.playlist != ["Body"] {
+            audioPlayerManager.stop()
+            audioPlayerManager.playlist = ["Body"]
+            audioPlayerManager.playPause()
+        }
     }
 }
 
@@ -81,4 +92,5 @@ struct ListCellView: View {
 
 #Preview {
     ListView()
+        .environmentObject(AudioPlayerManager.shared)
 }

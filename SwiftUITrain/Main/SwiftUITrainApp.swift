@@ -9,9 +9,12 @@ import SwiftUI
 
 @main
 struct SwiftUITrainApp: App {
+    @StateObject var audioPlayerManager = AudioPlayerManager.shared
+
     var body: some Scene {
         WindowGroup {
             MainView()
+                .environmentObject(audioPlayerManager)
         }
     }
 }
