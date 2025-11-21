@@ -9,65 +9,6 @@ import Foundation
 import SwiftUI
 
 extension DetailView {
-    
-    var stadisticsView: some View {
-        VStack {
-            List {
-                Section("Estadisticas base") {
-                    HStack {
-                        Text("HP")
-                        Spacer()
-                        Text("\(pokemon.stats?[0].base_stat ?? 0)")
-                    }
-                    HStack {
-                        Text("Ataque")
-                        Spacer()
-                        Text("\(pokemon.stats?[1].base_stat ?? 0)")
-                    }
-                    HStack {
-                        Text("Ataque especial")
-                        Spacer()
-                        Text("\(pokemon.stats?[2].base_stat ?? 0)")
-                    }
-                    HStack {
-                        Text("Defensa")
-                        Spacer()
-                        Text("\(pokemon.stats?[3].base_stat ?? 0)")
-                    }
-                    HStack {
-                        Text("Defensa especial")
-                        Spacer()
-                        Text("\(pokemon.stats?[4].base_stat ?? 0)")
-                    }
-                    HStack {
-                        Text("Velocidad")
-                        Spacer()
-                        Text("\(pokemon.stats?[5].base_stat ?? 0)")
-                    }
-                }
-                .listRowBackground(Color(hue: 0.624, saturation: 0.4, brightness: 0.907, opacity: 0.509))
-            }
-            .pokemonBodyText()
-            .scrollContentBackground(.hidden)
-            stadisticsChart
-            Spacer()
-        }
-        
-    }
-    
-    var stadisticsChart : some View {
-        ChartView(chartData:[
-            RadarChartDataPoint(category: "Ataque", value: getPercentaje(value: pokemon.stats?[1].base_stat)),
-            RadarChartDataPoint(category: "Ataque Especial",value: getPercentaje(value: pokemon.stats?[2].base_stat)),
-            RadarChartDataPoint(category: "Defensa", value: getPercentaje(value: pokemon.stats?[3].base_stat)),
-            RadarChartDataPoint(category: "Defensa Especial", value: getPercentaje(value: pokemon.stats?[4].base_stat)),
-            RadarChartDataPoint(category: "Velocidad", value: getPercentaje(value: pokemon.stats?[5].base_stat)),
-            RadarChartDataPoint(category: "HP", value: getPercentaje(value: pokemon.stats?[0].base_stat))
-        ] )
-    }
-
-    
-    
     var flavorAndImageView: some View {
         return VStack {
             Text(pokemon.name?.capitalized ?? "").font(.largeTitle).foregroundColor(Color.black).multilineTextAlignment(.center).bold()

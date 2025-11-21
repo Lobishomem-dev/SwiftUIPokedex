@@ -37,6 +37,7 @@
 		2994D8842EC5271300EF7ABB /* selection.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2994D8832EC5271300EF7ABB /* selection.mp3 */; };
 		29DB863C2ECFD52C00EF2E31 /* Modifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DB863B2ECFD52700EF2E31 /* Modifiers.swift */; };
 		29DB863E2ECFDE1300EF2E31 /* ChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DB863D2ECFDE0F00EF2E31 /* ChartView.swift */; };
+		29DB86412ED0CD0000EF2E31 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DB86402ED0CCF800EF2E31 /* StatsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +74,7 @@
 		2994D8832EC5271300EF7ABB /* selection.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = selection.mp3; sourceTree = "<group>"; };
 		29DB863B2ECFD52700EF2E31 /* Modifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modifiers.swift; sourceTree = "<group>"; };
 		29DB863D2ECFDE0F00EF2E31 /* ChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartView.swift; sourceTree = "<group>"; };
+		29DB86402ED0CCF800EF2E31 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -130,6 +132,7 @@
 				298ADA2B2EBC15DB002FB4F9 /* DetailViewEntity.swift */,
 				298ADA2C2EBC15DB002FB4F9 /* DetailViewModel.swift */,
 				298ADA722EBE5C54002FB4F9 /* DetailViewSubviews.swift */,
+				29DB863F2ED0CCE200EF2E31 /* StatsView */,
 				29406AA52EC27C260034717C /* TypesView */,
 				29406AA82EC28ED00034717C /* VarietiesView */,
 			);
@@ -221,6 +224,14 @@
 			path = Sounds;
 			sourceTree = "<group>";
 		};
+		29DB863F2ED0CCE200EF2E31 /* StatsView */ = {
+			isa = PBXGroup;
+			children = (
+				29DB86402ED0CCF800EF2E31 /* StatsView.swift */,
+			);
+			path = StatsView;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -305,6 +316,7 @@
 				298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */,
 				29DB863E2ECFDE1300EF2E31 /* ChartView.swift in Sources */,
 				298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */,
+				29DB86412ED0CD0000EF2E31 /* StatsView.swift in Sources */,
 				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
 				29406AAA2EC28EF60034717C /* VarietiesView.swift in Sources */,
 				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,

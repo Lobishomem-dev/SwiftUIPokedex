@@ -25,13 +25,12 @@ struct DetailView: View {
                         Label("Detail", systemImage: "1.square.fill")
                     }
                 
-                stadisticsView
+                StatsView(stats: pokemon.stats)
                     .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
                     .tabItem {
                         Label("Estadisticas", systemImage: "2.square.fill")
                             
                     }
-                
                 TypesListView(types: pokemon.types)
                     .pokemonBodyText()
                     .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
