@@ -35,6 +35,8 @@
 		2994D8802EC5119800EF7ABB /* Title.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2994D87F2EC5119800EF7ABB /* Title.mp3 */; };
 		2994D8822EC517F400EF7ABB /* Body.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2994D8812EC517F400EF7ABB /* Body.mp3 */; };
 		2994D8842EC5271300EF7ABB /* selection.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2994D8832EC5271300EF7ABB /* selection.mp3 */; };
+		29DB863C2ECFD52C00EF2E31 /* Modifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DB863B2ECFD52700EF2E31 /* Modifiers.swift */; };
+		29DB863E2ECFDE1300EF2E31 /* ChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29DB863D2ECFDE0F00EF2E31 /* ChartView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +71,8 @@
 		2994D87F2EC5119800EF7ABB /* Title.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Title.mp3; sourceTree = "<group>"; };
 		2994D8812EC517F400EF7ABB /* Body.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = Body.mp3; sourceTree = "<group>"; };
 		2994D8832EC5271300EF7ABB /* selection.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = selection.mp3; sourceTree = "<group>"; };
+		29DB863B2ECFD52700EF2E31 /* Modifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Modifiers.swift; sourceTree = "<group>"; };
+		29DB863D2ECFDE0F00EF2E31 /* ChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -102,13 +106,14 @@
 			isa = PBXGroup;
 			children = (
 				298ADA3A2EBC15DB002FB4F9 /* SwiftUITrain */,
-				298ADA602EBD4124002FB4F9 /* SwiftUITrain.app */,
 			);
 			sourceTree = "<group>";
 		};
 		298ADA292EBC15DB002FB4F9 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				29DB863D2ECFDE0F00EF2E31 /* ChartView.swift */,
+				29DB863B2ECFD52700EF2E31 /* Modifiers.swift */,
 				298ADA272EBC15DB002FB4F9 /* Config.swift */,
 				298ADA282EBC15DB002FB4F9 /* Networker.swift */,
 				298ADA6E2EBE4540002FB4F9 /* Constants.swift */,
@@ -173,6 +178,7 @@
 				298ADA312EBC15DB002FB4F9 /* List */,
 				298ADA352EBC15DB002FB4F9 /* Main */,
 				298ADA392EBC15DB002FB4F9 /* Resources */,
+				298ADA602EBD4124002FB4F9 /* SwiftUITrain.app */,
 			);
 			path = SwiftUITrain;
 			sourceTree = "<group>";
@@ -297,10 +303,12 @@
 				298ADA3B2EBC15DB002FB4F9 /* Config.swift in Sources */,
 				298ADA3C2EBC15DB002FB4F9 /* Networker.swift in Sources */,
 				298ADA3D2EBC15DB002FB4F9 /* DetailView.swift in Sources */,
+				29DB863E2ECFDE1300EF2E31 /* ChartView.swift in Sources */,
 				298ADA3E2EBC15DB002FB4F9 /* DetailViewEntity.swift in Sources */,
 				298ADA3F2EBC15DB002FB4F9 /* DetailViewModel.swift in Sources */,
 				29406AAA2EC28EF60034717C /* VarietiesView.swift in Sources */,
 				298ADA402EBC15DB002FB4F9 /* ListView.swift in Sources */,
+				29DB863C2ECFD52C00EF2E31 /* Modifiers.swift in Sources */,
 				298ADA732EBE5C54002FB4F9 /* DetailViewSubviews.swift in Sources */,
 				298ADA412EBC15DB002FB4F9 /* ListViewEntity.swift in Sources */,
 				298ADA492EBC1B1F002FB4F9 /* AnimatedView.swift in Sources */,
@@ -441,7 +449,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4SS65MA482;
+				DEVELOPMENT_TEAM = GVLNB9CU8K;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SwiftUITrain/Info.plist;
@@ -484,7 +492,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4SS65MA482;
+				DEVELOPMENT_TEAM = GVLNB9CU8K;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SwiftUITrain/Info.plist;

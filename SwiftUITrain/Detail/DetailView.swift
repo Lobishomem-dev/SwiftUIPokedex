@@ -14,7 +14,7 @@ struct DetailView: View {
     
     init(id: Int) {
         self.id = id
-        self.pokemon = Pokemon(abilities: nil, base_experience: nil, cries: nil, forms: nil, height: nil, id: 0, is_default: false, location_area_encounters: nil, name: nil, order: nil, stats: nil, types: [], weight: nil)
+        self.pokemon = Pokemon(abilities: nil, base_experience: nil, cries: nil, forms: nil, height: nil, id: 0, is_default: false, location_area_encounters: nil, name: nil, order: nil, stats: nil, types: [], weight: nil)   
     }
     
     var body: some View {
@@ -25,7 +25,15 @@ struct DetailView: View {
                         Label("Detail", systemImage: "1.square.fill")
                     }
                 
+                stadisticsView
+                    .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
+                    .tabItem {
+                        Label("Estadisticas", systemImage: "2.square.fill")
+                            
+                    }
+                
                 TypesListView(types: pokemon.types)
+                    .pokemonBodyText()
                     .background(Color(hue: 0.602, saturation: 0.245, brightness: 0.859))
                     .tabItem {
                         Label("Types", systemImage: "2.square.fill")
@@ -54,6 +62,14 @@ struct DetailView: View {
         self.pokemon = poke
     }
     
+    
+    func getPercentaje(value: Int?) -> Double {
+        guard let int = value else { return 0 }
+        let mutliplierValue: Double = Double(int)
+        return mutliplierValue / 252
+        
+    }
+    
 }
 struct PopoverContent: View {
     var body: some View {
@@ -68,5 +84,5 @@ struct PopoverContent: View {
 }
 
 #Preview {
-    DetailView(id: 78)
+    DetailView(id: 6)
 }
